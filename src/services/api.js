@@ -1,35 +1,69 @@
-import { API_BASE_URL, API_KEY } from "../utils/constants";
+const API_BASE_URL = "http://www.omdbapi.com/";
+const API_KEY = "5ec6f7eb";
 
-/**
- * Search movies by title
- * @param {string} searchTerm - Movie title to search
- * @param {number} page - Page number (default: 1)
- * @param {string} type - Movie type filter (default: '')
- * @param {string} year - Year filter (default: '')
- * @returns {Promise<Object>} Search results
- */
-export const searchMovies = async (
-  searchTerm,
-  page = 1,
-  type = "",
-  year = "",
-) => {
-  // TODO: Implement API call
-  // Build URL with query parameters
-  // Handle response
-  // Throw error if Response is "False"
-  throw new Error("searchMovies not implemented");
-};
 
-/**
- * Get movie details by IMDb ID
- * @param {string} imdbID - IMDb ID of the movie
- * @returns {Promise<Object>} Movie details
- */
-export const getMovieDetails = async (imdbID) => {
-  // TODO: Implement API call
-  // Fetch movie by ID with plot=full
-  // Handle response
-  // Throw error if Response is "False"
-  throw new Error("getMovieDetails not implemented");
-};
+export async function searchMovies(searchText, pageNumber = 1) {
+  try {
+    const url = `${API_BASE_URL}?apikey=${API_KEY}&s=${searchText}&page=${pageNumber}`;
+
+  const response = await fetch(url);
+
+    const data = await response.json();
+
+ if (data.Response === "True") {
+
+      return {
+       success: true,
+
+        movies: data.Search,
+        totalResults: data.totalResults,
+      };
+    } else {
+
+      return {
+        success: false,
+
+        error: data.Error,
+      };
+    }
+  } catch (error) {
+    console.error("Searching movieeeesss", error);
+
+    return {
+      success: false,
+      error: "Something went wrong please try again",
+
+    };
+  }
+}
+
+export async function getMovieDetails(movieId) {
+
+  try {
+    const url = `${API_BASE_URL}?apikey=${API_KEY}&i=${movieId}&plot=full`;
+
+
+    const response = await fetch(url);
+
+    const data = await response.json();
+
+    if (data.Response === "True") {
+      return {
+        success: true,
+
+        movie: data,
+      };
+    } else {
+      return {
+        success: false,
+    error: data.Error,
+      };
+    }
+  } catch (error) {
+    console.error("Searching movieeeesss", error);
+    return {
+      success: false,
+      error: "Something went wrong please try again",
+    };
+  }
+}

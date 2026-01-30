@@ -33,4 +33,19 @@ body {
   padding: 80px 20px 40px;
 }
 
-/* TODO: Add more styles for components */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}

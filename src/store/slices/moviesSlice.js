@@ -4,19 +4,33 @@ import { searchMovies, getMovieDetails } from "../../services/api";
 // TODO: Create async thunk for fetching movies
 export const fetchMovies = createAsyncThunk(
   "movies/fetchMovies",
-  async ({ searchTerm, page, type, year }) => {
-    // TODO: Call searchMovies API
-    // Return data
-  },
+  async ({ searchTerm, page = 1, type = "all", year = "all" }) => {
+    const result = await searchMovies(searchTerm, page);
+    
+    if (!result.success) {
+      throw new Error(result.error);
+    }
+    
+    return {
+      movies: result.movies,
+      totalResults: parseInt(result.totalResults),
+      currentPage: page,
+    };
+  }
 );
 
 // TODO: Create async thunk for fetching movie details
 export const fetchMovieDetails = createAsyncThunk(
   "movies/fetchMovieDetails",
   async (imdbID) => {
-    // TODO: Call getMovieDetails API
-    // Return data
-  },
+    const result = await getMovieDetails(imdbID);
+    
+    if (!result.success) {
+      throw new Error(result.error);
+    }
+    
+    return result.movie;
+  }
 );
 
 const moviesSlice = createSlice({
@@ -31,15 +45,46 @@ const moviesSlice = createSlice({
   },
   reducers: {
     clearSearch: (state) => {
-      // TODO: Clear search results
+      state.searchResults = [];
+      state.totalResults = 0;
+      state.currentPage = 1;
+      state.error = null;
     },
     setCurrentPage: (state, action) => {
-      // TODO: Update current page
+       state.currentPage = action.payload;
     },
   },
   extraReducers: (builder) => {
-    // TODO: Handle fetchMovies pending/fulfilled/rejected
-    // TODO: Handle fetchMovieDetails pending/fulfilled/rejected
+    builder
+      .addCase(fetchMovies.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchMovies.fulfilled, (state, action) => {
+        state.loading = false;
+        state.searchResults = action.payload.movies;
+        state.totalResults = action.payload.totalResults;
+        state.currentPage = action.payload.currentPage;
+        state.error = null;
+      })
+      .addCase(fetchMovies.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+        state.searchResults = [];
+      })
+      .addCase(fetchMovieDetails.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchMovieDetails.fulfilled, (state, action) => {
+        state.loading = false;
+        state.movieDetails = action.payload;
+        state.error = null;
+      })
+      .addCase(fetchMovieDetails.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
   },
 });
 

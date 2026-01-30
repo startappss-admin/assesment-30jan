@@ -9,16 +9,25 @@ const userSlice = createSlice({
   },
   reducers: {
     addToWatchlist: (state, action) => {
-      // TODO: Add movie ID to watchlist
-      // Save to localStorage
-    },
+      if (!state.watchlist.includes(action.payload)) {
+        state.watchlist.push(action.payload);
+        saveToStorage("watchlist", state.watchlist);
+    }
+    }, 
+
     removeFromWatchlist: (state, action) => {
-      // TODO: Remove movie ID from watchlist
-      // Save to localStorage
+      state.watchlist = state.watchlist.filter(id => id !== action.payload);
+      saveToStorage("watchlist", state.watchlist);
     },
-    toggleFavorite: (state, action) => {
-      // TODO: Toggle favorite status
-      // Save to localStorage
+
+
+   toggleFavorite: (state, action) => {
+      if (state.favorites.includes(action.payload)) {
+        state.favorites = state.favorites.filter(id => id !== action.payload);
+      } else {
+        state.favorites.push(action.payload);
+      }
+      saveToStorage("favorites", state.favorites);
     },
   },
 });
