@@ -5,6 +5,7 @@ import { getMovieDetails } from "../services/api";
 
 const MovieSearchBar = () => {
   const [name, setName] = useState("");
+  const [MovieDetails, setMovieDetails] = useState({});
   const dispatch = useDispatch();
 
   const movieName = useSelector((state) => state.filters.searchTerm);
@@ -23,16 +24,18 @@ const MovieSearchBar = () => {
     const loadMovie = async () => {
       try {
         const data = await getMovieDetails(movieName);
+        setMovieDetails(data);
         console.log(data);
       } catch (error) {
+        setMovieDetails({notFound : "movie not found"});
         console.error(error.message);
       }
     };
 
     loadMovie();
   }, [movieName]);
-
   return (
+  <>
     <div className="flex items-center justify-between px-6 py-4 bg-zinc-800 border-b border-zinc-700">
       <div className="text-white text-lg">MovieDB</div>
 
@@ -58,7 +61,26 @@ const MovieSearchBar = () => {
         </button>
       </div>
     </div>
-  );
+    {
+        MovieDetails?.notFound && (
+            <div>movie not found</div>
+        )
+    }
+    {MovieDetails?.Title && (
+      <div className="mt-6 px-6 text-white">
+        <h2 className="text-2xl font-bold mb-2">
+          {MovieDetails.Title}
+        </h2>
+
+        <p className="text-sm text-zinc-300">
+          <span className="font-semibold">Actors:</span>{" "}
+          {MovieDetails.Actors}
+        </p>
+      </div>
+    )}
+  </>
+);
+
 };
 
 export default MovieSearchBar;
