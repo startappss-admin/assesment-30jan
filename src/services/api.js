@@ -1,4 +1,4 @@
-import { API_BASE_URL, API_KEY } from "../utils/constants";
+// import { API_BASE_URL, API_KEY } from "../utils/constants";
 
 /**
  * Search movies by title
@@ -26,10 +26,24 @@ export const searchMovies = async (
  * @param {string} imdbID - IMDb ID of the movie
  * @returns {Promise<Object>} Movie details
  */
-export const getMovieDetails = async (imdbID) => {
-  // TODO: Implement API call
-  // Fetch movie by ID with plot=full
-  // Handle response
-  // Throw error if Response is "False"
-  throw new Error("getMovieDetails not implemented");
+const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
+const BASE_URL = "http://www.omdbapi.com/";
+
+export const getMovieDetails = async (movietitle) => {
+  const response = await fetch(
+  `${BASE_URL}?apikey=${API_KEY}&t=${movietitle}&plot=full`
+  );
+
+  if (!response.ok) {
+  throw new Error("Network response was not ok");
+  }
+
+  const data = await response.json();
+
+  if (data.Response === "False") {
+  throw new Error(data.Error);
+  }
+
+  return data;
 };
+

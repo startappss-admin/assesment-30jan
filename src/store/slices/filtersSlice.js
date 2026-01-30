@@ -10,6 +10,8 @@ const filtersSlice = createSlice({
   reducers: {
     setSearchTerm: (state, action) => {
       // TODO: Update search term
+      state.searchTerm = action.payload;
+      console.log(state.searchTerm);
     },
     setType: (state, action) => {
       // TODO: Update type filter
