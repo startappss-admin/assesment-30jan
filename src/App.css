@@ -18,12 +18,16 @@
 body {
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   color: var(--text-primary);
   line-height: 1.6;
+  width: 100vw;
+  text-align: center;
+  padding-bottom: 50px;
 }
 
 .app {
+  width: 100vw;
   min-height: 100vh;
 }
 
@@ -34,3 +38,138 @@ body {
 }
 
 /* TODO: Add more styles for components */
+.navbar{
+  background-color: var(--bg-primary);
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 60px;
+  align-items: center;
+  position: fixed;
+  padding: 20px;
+}
+.navbar .list{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+.movie-card{
+  min-width: 250px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 2.5px solid var(--border);
+  padding: 10px; 
+  margin: 10px;
+}
+.movie-card img{
+  width: 100%;
+  height: 250px; 
+  object-fit: cover; 
+  border-radius: 10px;
+}
+.movie-grid{
+  margin: auto;
+  display: grid;
+  place-items: center;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.mvi-details{
+  display: flex;
+  flex-direction: column;
+}
+.mvi-details .btns{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.mvi-detail-details{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mvi-detail-details p{
+  text-align: left;
+}
+.search-bar{
+  width: 70%;
+  margin: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+#search-input{
+  padding: 0.7rem;
+  border-radius: 10px;
+  outline: none;
+  margin: 0px 10px;
+  width: 70%;
+  height: 100%;
+  font-size: 1rem;
+}
+.search-bar button{
+  background-color: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  outline: none;
+}
+.search-bar button:hover{
+  background-color: var(--accent-hover);
+}
+#remove-fav{
+  background-color: var(--accent);
+  align-self: center;
+  margin: 1rem auto;
+  width: 80%;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+.movie-details-page{
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  height: 60vh;
+  width: 80%;
+  margin: 2rem auto;
+}
+.movie-details-page img{
+  border-radius: 10px;
+}
+.movie-details-page .text{
+  text-align: justify;
+}
+.filter-bar{
+  display: flex;
+  flex-direction: row;
+  margin: 1rem auto;
+  width: 500px;
+  height: 40px;
+  gap: 1rem;
+}
+.filter-bar select{
+  height: 100%;
+  border-radius: 10px;
+  padding: 0.5rem;
+
+}
+.search-bar{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+#mvi-title{
+  text-align: left;
+  padding: 1rem 0px;
+}
+
+.pagination{
+  display: flex;
+  flex-direction: row;
+  width: 50%;
+  position: relative;
+  left: 40%;
+}
