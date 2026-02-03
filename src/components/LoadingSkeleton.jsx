@@ -3,7 +3,7 @@ import "./LoadingSkeleton.css";
 
 export default function LoadingSkeleton({ count = 8 }) {
   return (
-    <div className="skeleton-grid">
+    <div className="skeleton-grid" aria-hidden="true">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="skeleton-card">
           <div className="skeleton-poster"></div>

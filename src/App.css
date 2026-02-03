@@ -64,11 +64,13 @@ body {
 }
 
 .nav a {
-  color: white;
   text-decoration: none;
   font-size: 16px;
+  color: var(--text-primary);
 }
-
+.nav a.active {
+  color: var(--accent);
+}
 .nav-container input {
   padding: 6px 10px;
   border-radius: 5px;
@@ -117,8 +119,6 @@ body {
   margin-bottom: 15px;
   padding-left: 5px;
 }
-
-
 .movie-details {
   display: flex;
   gap: 20px;

@@ -19,12 +19,10 @@ export default function Pagination({
   const getPageList = () => {
     const pages = [];
 
-    // Always include first and last pages, and a window around current
     const half = Math.floor(maxButtons / 2);
     let start = Math.max(1, currentPage - half);
     let end = Math.min(totalPages, currentPage + half);
-
-    // Adjust when close to edges
+ 
     if (currentPage - start < half) {
       end = Math.min(totalPages, end + (half - (currentPage - start)));
     }

@@ -10,7 +10,7 @@ import SearchResults from './pages/SearchResults';
 import MovieDetails from './pages/MovieDetails';
  import Watchlist from './pages/WatchList';
  import Favorites from './pages/Favorites';
-// import NotFound from './pages/NotFound';
+ import NotFound from './pages/NotFound';
 
 import './App.css';
 
@@ -27,7 +27,7 @@ function App() {
              <Route path="/movie/:imdbID" element={<MovieDetails />} />
               <Route path="/watchlist" element={<Watchlist />} />  
               <Route path="/favorites" element={<Favorites />} />  
-             {/* <Route path="*" element={<NotFound />} />  */}
+              <Route path="*" element={<NotFound />} />  
           </Routes>
         </div>
       </BrowserRouter>

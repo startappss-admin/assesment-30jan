@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { fetchMovies, setCurrentPage } from "../store/slices/moviesSlice";
 import MovieGrid from "../components/MovieGrid";
-import LoadingSkeleton from "../components/LoadingSkeleton";
 import ErrorMessage from "../components/ErrorMessage";
 import Pagination from "../components/Pagination";
 import FilterBar from "../components/FilterBar";
@@ -21,7 +20,7 @@ const { loading, error, totalResults, currentPage } = useSelector((state) => sta
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    // Read URL params on mount and dispatch fetch if present
+ 
     const q = searchParams.get("q") || "";
     const t = searchParams.get("type") || "";
     const y = searchParams.get("year") || "";
@@ -37,7 +36,7 @@ const { loading, error, totalResults, currentPage } = useSelector((state) => sta
         year: y,
       })
     );
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); 
 
 const handleLoadMore = () => {
   const nextPage = currentPage + 1;
@@ -74,13 +73,9 @@ const handleLoadMore = () => {
 
       <FilterBar />
 
-      {loading && <LoadingSkeleton />}
-
       {error && <ErrorMessage message={error} />}
 
-      {!loading && !error && (
-        <MovieGrid movies={searchResults} />
-      )}
+      {!error && <MovieGrid movies={searchResults} loading={loading} /> }
 
       {!loading && !error && searchResults.length > 0 && (
         <Pagination
@@ -90,7 +85,7 @@ const handleLoadMore = () => {
           onPageChange={(page) => {
             const term = searchTerm || "movie";
             dispatch(setCurrentPage(page));
-            // update page param
+       
             const params = Object.fromEntries([...searchParams.entries()]);
             params.page = String(page);
             setSearchParams(params);
