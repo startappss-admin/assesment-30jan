@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loadFromStorage, saveToStorage } from "../../services/localStorage";
+import { loadFromStorage, saveToStorage } from "../../services/localstorage";
 
 const userSlice = createSlice({
   name: "user",
@@ -7,22 +7,47 @@ const userSlice = createSlice({
     watchlist: loadFromStorage("watchlist", []),
     favorites: loadFromStorage("favorites", []),
   },
+
+
   reducers: {
-    addToWatchlist: (state, action) => {
-      // TODO: Add movie ID to watchlist
-      // Save to localStorage
+
+    
+    
+
+    toggleWatchlist: (state, action) => {
+
+    
+      if (state.watchlist.includes(action.payload) === false) {
+        state.watchlist.push(action.payload);}
+        else {
+          state.watchlist.forEach((item, index) => {
+            if (item === action.payload) {
+              state.watchlist.splice(index, 1);
+            }
+          });
+        }
+        saveToStorage("watchlist", state.watchlist);
+
+ 
     },
-    removeFromWatchlist: (state, action) => {
-      // TODO: Remove movie ID from watchlist
-      // Save to localStorage
-    },
+    
     toggleFavorite: (state, action) => {
-      // TODO: Toggle favorite status
-      // Save to localStorage
+      
+      if (state.favorites.includes(action.payload) === false) {
+        state.favorites.push(action.payload);
+      
+      } else {
+        state.favorites.forEach((item, index) => {
+          if (item === action.payload) {
+            state.favorites.splice(index, 1);
+          }
+        });
+      }
+      saveToStorage("favorites", state.favorites);
     },
   },
 });
-
-export const { addToWatchlist, removeFromWatchlist, toggleFavorite } =
-  userSlice.actions;
+    
+ 
+export const { toggleWatchlist, toggleFavorite } = userSlice.actions;
 export default userSlice.reducer;

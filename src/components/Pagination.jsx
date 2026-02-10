@@ -1,2 +1,12 @@
-import React from "react";
-// TODO: Implement load more or page numbers
+
+
+import React from 'react'
+const Pagination = () => {
+  return (
+    <div>Pagination</div>
+  )
+}
+export default Pagination
+
+
+
